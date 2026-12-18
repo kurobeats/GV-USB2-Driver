@@ -26,16 +26,15 @@ MODULE_DESCRIPTION("gvusb2 sound driver");
 MODULE_AUTHOR("Isaac Lozano <109lozanoi@gmail.com>");
 MODULE_LICENSE("Dual BSD/GPL");
 
-static int snd_index = 7;
+// index -1 = first free ALSA card: a fixed default (7, or worse 0) makes the
+// sound card die with -EBUSY whenever another driver has taken the slot
+static int snd_index = -1;
 static char *id;
-static bool enable;
 
 module_param_named(index, snd_index, int, 0444);
-MODULE_PARM_DESC(index, "Index value for " CARD_NAME " soundcard.");
+MODULE_PARM_DESC(index, "Index value for " CARD_NAME " soundcard (default: auto).");
 module_param(id, charp, 0444);
 MODULE_PARM_DESC(id, "ID string for " CARD_NAME " soundcard.");
-module_param(enable, bool, 0444);
-MODULE_PARM_DESC(enable, "Enable " CARD_NAME " soundcard.");
 
 static const struct usb_device_id gvusb2_id_table[] = {
 	{ USB_DEVICE(GVUSB2_VENDOR_ID, GVUSB2_PRODUCT_ID) },

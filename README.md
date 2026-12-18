@@ -50,11 +50,11 @@ That builds both modules, installs them under `/lib/modules/$(uname -r)`,
 and loads them. Two modules are involved: `gvusb2-video` (V4L2 capture) and
 `gvusb2-sound` (ALSA capture).
 
-The sound module is loaded with ALSA card index 7 by default; if that index is
-already taken, load it with another one:
+The sound module takes the first free ALSA card index by default. To pin one
+deliberately, pass `index=N`:
 
 ```sh
-sudo modprobe gvusb2-sound index=9
+sudo modprobe gvusb2-sound index=7
 ```
 
 If the modules are already loaded, `install.sh` unloads them first and stops
@@ -306,7 +306,7 @@ and rebind; if a stream misbehaves, stop and restart it, or reload:
 ```sh
 sudo modprobe -r gvusb2-video gvusb2-sound
 sudo modprobe gvusb2-video
-sudo modprobe gvusb2-sound          # add index=N if 7 is taken
+sudo modprobe gvusb2-sound          # takes the first free card index
 ```
 
 ## Limitations
